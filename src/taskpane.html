@@ -3,53 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>TableApp</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <link rel="stylesheet" href="taskpane.css" />
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="bar">
-    <select id="table-select" aria-label="Table"></select>
-    <button id="refresh" class="icon" title="Reload from sheet" aria-label="Reload">↻</button>
-    <button id="new" class="primary">+ New</button>
+  <!-- Navigation bar: table picker, actions, search -->
+  <header class="nav">
+    <div class="nav-row">
+      <label class="picker">
+        <select id="table-select" aria-label="Table"></select>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+      </label>
+      <button id="refresh" class="circle" title="Reload from sheet" aria-label="Reload">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" /></svg>
+      </button>
+      <button id="new" class="circle filled" title="New record" aria-label="New record">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+      </button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.6 12.6L17 17" /></svg>
+      <input id="search" type="search" placeholder="Search" autocomplete="off" />
+    </label>
   </header>
 
   <!-- List view -->
-  <section id="list-view">
-    <div class="tools">
-      <input id="search" type="search" placeholder="Search records…" />
-      <select id="sort" aria-label="Sort by"></select>
-      <button id="sort-dir" class="icon" title="Sort direction" aria-label="Sort direction">↑</button>
+  <main id="list-view">
+    <div class="list-head">
+      <span id="count" class="caption"></span>
+      <span class="sort">
+        <select id="sort" aria-label="Sort by"></select>
+        <button id="sort-dir" class="text-btn" title="Sort direction" aria-label="Sort direction">↑</button>
+      </span>
     </div>
-    <p id="count" class="muted"></p>
-    <ul id="records"></ul>
-  </section>
+    <ul id="records" class="group"></ul>
+  </main>
 
   <!-- Form view (create + edit) -->
-  <section id="form-view" hidden>
-    <div class="form-head">
-      <button id="back" class="link">← Back</button>
+  <main id="form-view" hidden>
+    <div class="form-nav">
+      <button id="back" class="text-btn">
+        <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg>Back
+      </button>
       <h2 id="form-title"></h2>
+      <button type="submit" form="record-form" class="text-btn bold">Save</button>
     </div>
     <form id="record-form" novalidate>
-      <div id="fields"></div>
-      <div class="actions">
-        <button type="submit" class="primary">Save</button>
-        <button type="button" id="locate" class="secondary">Show in sheet</button>
-        <button type="button" id="delete" class="danger">Delete</button>
+      <div id="fields" class="group"></div>
+      <div class="group actions">
+        <button type="button" id="locate" class="row-btn">Show in Sheet</button>
+        <button type="button" id="delete" class="row-btn destructive">Delete Record</button>
       </div>
     </form>
-  </section>
+  </main>
 
   <!-- Shown when the workbook has no tables -->
-  <section id="empty-view" hidden>
-    <h2>No tables yet</h2>
-    <p>Select your data in the sheet, including the header row, then make it a table.</p>
-    <button id="make-table" class="primary">Use selection as table</button>
-  </section>
+  <main id="empty-view" hidden>
+    <div class="empty-icon">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="6" /><path d="M6 19h36M18 19v20" /></svg>
+    </div>
+    <h2>No Tables Yet</h2>
+    <p>Select your data in the sheet, including the header row, then turn it into a table.</p>
+    <button id="make-table" class="pill-btn">Use Selection as Table</button>
+  </main>
 
-  <footer id="mode" class="muted"></footer>
+  <footer id="mode" class="caption"></footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

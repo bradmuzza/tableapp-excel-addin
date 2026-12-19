@@ -167,7 +167,7 @@ function buildControl(field, value) {
   }
   Object.assign(input, { id, name: id, disabled: field.readOnly });
 
-  const hint = field.readOnly ? ' (calculated)' : '';
+  const hint = field.readOnly ? 'Calculated' : '';
   return el('div', { className: 'field' },
     el('label', { htmlFor: id }, field.label, el('span', { className: 'hint', textContent: hint })),
     input);
@@ -231,13 +231,13 @@ function confirmDialog(message) {
   const btn = $('delete');
   if (btn.dataset.armed) {
     delete btn.dataset.armed;
-    btn.textContent = 'Delete';
+    btn.textContent = 'Delete Record';
     return Promise.resolve(true);
   }
   btn.dataset.armed = '1';
-  btn.textContent = 'Click again to delete';
+  btn.textContent = 'Tap Again to Delete';
   toast(message);
-  setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete'; }, 4000);
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete Record'; }, 4000);
   return Promise.resolve(false);
 }
 
