@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TableApp</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <select id="table-select" aria-label="Table"></select>
+    <button id="refresh" class="icon" title="Reload from sheet" aria-label="Reload">↻</button>
+    <button id="new" class="primary">+ New</button>
+  </header>
+
+  <!-- List view -->
+  <section id="list-view">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search records…" />
+      <select id="sort" aria-label="Sort by"></select>
+      <button id="sort-dir" class="icon" title="Sort direction" aria-label="Sort direction">↑</button>
+    </div>
+    <p id="count" class="muted"></p>
+    <ul id="records"></ul>
+  </section>
+
+  <!-- Form view (create + edit) -->
+  <section id="form-view" hidden>
+    <div class="form-head">
+      <button id="back" class="link">← Back</button>
+      <h2 id="form-title"></h2>
+    </div>
+    <form id="record-form" novalidate>
+      <div id="fields"></div>
+      <div class="actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="locate" class="secondary">Show in sheet</button>
+        <button type="button" id="delete" class="danger">Delete</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Shown when the workbook has no tables -->
+  <section id="empty-view" hidden>
+    <h2>No tables yet</h2>
+    <p>Select your data in the sheet, including the header row, then make it a table.</p>
+    <button id="make-table" class="primary">Use selection as table</button>
+  </section>
+
+  <footer id="mode" class="muted"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
