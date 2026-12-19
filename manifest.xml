@@ -13,7 +13,6 @@
   <IconUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/src/assets/icon-32.png" />
   <HighResolutionIconUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/src/assets/icon-64.png" />
   <SupportUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/src/taskpane.html" />
-  <AppDomains />
   <Hosts>
     <Host Name="Workbook" />
   </Hosts>
