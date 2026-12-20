@@ -30,7 +30,8 @@
     </label>
   </header>
 
-  <!-- List view -->
+  <!-- List and form: stacked in a narrow pane, side by side when wide (sheet view) -->
+  <div class="panes">
   <main id="list-view">
     <div class="list-head">
       <span id="count" class="caption"></span>
@@ -44,9 +45,16 @@
 
   <!-- Form view (create + edit) -->
   <main id="form-view" hidden>
+    <div id="form-placeholder">
+      <div class="empty-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="5" /><path d="M16 17h16M16 24h16M16 31h10" /></svg>
+      </div>
+      <h2>No Record Selected</h2>
+      <p>Choose a record on the left, or press + to add one.</p>
+    </div>
     <div class="form-nav">
       <button id="back" class="text-btn">
-        <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg>Back
+        <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg><span id="back-label">Back</span>
       </button>
       <h2 id="form-title"></h2>
       <button type="submit" form="record-form" class="text-btn bold">Save</button>
@@ -59,6 +67,7 @@
       </div>
     </form>
   </main>
+  </div>
 
   <!-- Shown when the workbook has no tables -->
   <main id="empty-view" hidden>

@@ -17,8 +17,26 @@ const state = {
   sortCol: -1,
   sortDir: 1,
   editing: null,    // record being edited, or 'new'
+  hasTables: false,
   unsubscribe: null,
 };
+
+// Wide enough for list and form side by side (the sheet version, or a widened pane).
+const wide = matchMedia('(min-width: 720px)');
+const sheetView = new URLSearchParams(location.search).get('view') === 'sheet';
+
+// The one place that decides which views show. Narrow: list OR form. Wide: list AND form.
+function layout() {
+  const editing = state.editing !== null;
+  document.body.classList.toggle('wide', wide.matches);
+  $('empty-view').hidden = state.hasTables;
+  $('list-view').hidden = !state.hasTables || (editing && !wide.matches);
+  $('form-view').hidden = !state.hasTables || (!editing && !wide.matches);
+  $('form-placeholder').hidden = editing;
+  $('record-form').hidden = !editing;
+  $('form-view').querySelector('.form-nav').hidden = !editing;
+  $('back-label').textContent = wide.matches ? 'Close' : 'Back';
+}
 
 // ---------------------------------------------------------------------------
 // Loading
@@ -28,6 +46,9 @@ async function init() {
   $('mode').textContent = state.adapter.kind === 'excel'
     ? 'Connected to this workbook. Changes save straight to the sheet.'
     : 'Demo mode: open this in Excel to edit real tables.';
+  document.body.classList.toggle('sheet', sheetView);
+  wide.addEventListener('change', layout);
+  layout();
 
   $('table-select').onchange = (e) => openTable(e.target.value);
   $('refresh').onclick = () => run(loadTables);
@@ -48,8 +69,8 @@ async function init() {
 async function loadTables(preferred) {
   const tables = await state.adapter.listTables();
   const hasTables = tables.length > 0;
-  $('empty-view').hidden = hasTables;
-  $('list-view').hidden = !hasTables;
+  state.hasTables = hasTables;
+  layout();
   $('new').disabled = !hasTables;
   $('table-select').replaceChildren(...tables.map((t) => el('option', { value: t, textContent: t })));
   if (!hasTables) return;
@@ -131,7 +152,8 @@ function renderList() {
       .map(([f, v]) => f.type === 'choice'
         ? el('span', { className: 'pill', textContent: v })
         : el('span', {}, el('b', { textContent: f.label + ': ' }), v));
-    const li = el('li', { className: 'record', tabIndex: 0 },
+    const selected = state.editing !== null && state.editing !== 'new' && state.editing.index === r.index;
+    const li = el('li', { className: 'record' + (selected ? ' selected' : ''), tabIndex: 0 },
       el('div', { className: 'title', textContent: toDisplay(title, r.values[title.col]) || '(untitled)' }),
       el('div', { className: 'meta' }, ...meta));
     li.onclick = () => openForm(r);
@@ -181,15 +203,15 @@ function openForm(record) {
   $('locate').hidden = isNew || state.adapter.kind !== 'excel';
   $('fields').replaceChildren(...state.fields.map((f) =>
     buildControl(f, isNew ? toInput(f, '') : toInput(f, record.values[f.col]))));
-  $('list-view').hidden = true;
-  $('form-view').hidden = false;
+  layout();
+  renderList();
   $('fields').querySelector('input:not(:disabled),select,textarea')?.focus();
 }
 
 function closeForm() {
   state.editing = null;
-  $('form-view').hidden = true;
-  $('list-view').hidden = state.fields.length === 0 && !state.table;
+  layout();
+  if (state.fields.length) renderList();
 }
 
 function readForm() {

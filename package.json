@@ -7,8 +7,8 @@
     "certs": "npx --yes office-addin-dev-certs install",
     "start": "npx --yes http-server src -S -C ~/.office-addin-dev-certs/localhost.crt -K ~/.office-addin-dev-certs/localhost.key -p 3000 -c-1",
     "preview": "npx --yes http-server src -p 3001 -c-1",
-    "sideload:mac:local": "mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest*.xml && cp manifest.local.xml ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/",
-    "validate": "npx --yes office-addin-manifest validate manifest.xml",
-    "sideload:mac": "mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest*.xml && cp manifest.xml ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/"
+    "sideload:mac:local": "mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest.xml ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest.local.xml && cp manifest.local.xml ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/",
+    "validate": "npx --yes office-addin-manifest validate manifest.xml && npx --yes office-addin-manifest validate manifest.content.xml",
+    "sideload:mac": "mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef && rm -f ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/manifest*.xml && cp manifest.xml manifest.content.xml ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/"
   }
 }

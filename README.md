@@ -1,6 +1,13 @@
 # TableApp: an Excel add-in that turns a table into a CRUD app
 
-Open the task pane, pick any Excel table, and you get an app for it:
+Pick any Excel table and you get an app for it, in one of two places:
+
+- **Side panel** (`manifest.xml`): opens from the **TableApp** ribbon tab or **Home > Open as App**, and stays open as you move between sheets.
+- **On a sheet** (`manifest.content.xml`, "TableApp Sheet"): embedded on a worksheet like a chart, so the app can have its own sheet tab. It saves with the workbook. When it's wide, the list and form sit side by side.
+
+Both use the same code, hosted on GitHub Pages at https://bradmuzza.github.io/tableapp-excel-addin/src/taskpane.html.
+
+What the app does:
 
 - **List**: one card per row, with search, sort by any column, and blanks sorted last.
 - **Create / edit**: a form built from the table's columns. Each column gets a control that fits it (text, number, date picker, checkbox, dropdown, email, URL, multi-line).
@@ -12,7 +19,9 @@ Open the task pane, pick any Excel table, and you get an app for it:
 Plain HTML/JS with ES modules: no build step.
 
 ```
-manifest.xml        Office add-in manifest (ribbon button: Home > Open as App)
+manifest.xml          side-panel add-in (TableApp ribbon tab + Home > Open as App), hosted URLs
+manifest.content.xml  on-sheet add-in (TableApp Sheet), hosted URLs
+manifest.local.xml    side-panel add-in pointing at https://localhost:3000, for development
 src/taskpane.html   task pane markup
 src/app.js          UI: list, form, CRUD flow
 src/data.js         ExcelAdapter (Office.js) + MockAdapter (demo data for the browser)
@@ -20,6 +29,15 @@ src/schema.js       column-type inference and value conversion
 ```
 
 ## Run it in Excel
+
+**Hosted (normal use).** No server needed:
+- **Excel for Mac**: `npm run sideload:mac` installs both add-ins. Quit Excel (⌘Q) and reopen it.
+  - Side panel: **TableApp** ribbon tab > **Open as App**.
+  - On a sheet: add a sheet (e.g. "App"), then **Insert > Add-ins > My Add-ins > Developer Add-ins > TableApp Sheet**. Drag its corners to fill the sheet.
+- **Excel on the web**: **Home > Add-ins > More Add-ins > My Add-ins > Upload My Add-in**, then pick `manifest.xml` or `manifest.content.xml`.
+- **A whole team**: an admin uploads the manifests in Microsoft 365 admin centre > Settings > Integrated apps.
+
+**Local development.** Serves `src` from this machine, so changes show up instantly:
 
 1. Install the trusted localhost certificate (one time):
    ```bash
@@ -30,8 +48,8 @@ src/schema.js       column-type inference and value conversion
    npm start
    ```
 3. Load the manifest:
-   - **Excel for Mac**: `npm run sideload:mac`, restart Excel, then Insert > Add-ins > My Add-ins > TableApp.
-   - **Excel on the web**: Insert > Add-ins > Upload My Add-in > choose `manifest.xml`.
+   - **Excel for Mac**: `npm run sideload:mac:local`, restart Excel, then Insert > Add-ins > My Add-ins > TableApp.
+   - **Excel on the web**: Insert > Add-ins > Upload My Add-in > choose `manifest.local.xml`.
    - **Excel for Windows**: share a folder containing `manifest.xml`, add it under Trust Center > Trusted Add-in Catalogs, then Insert > My Add-ins > Shared Folder.
 4. Click **Home > Open as App**.
 
@@ -40,7 +58,7 @@ src/schema.js       column-type inference and value conversion
 ```bash
 npm run preview
 ```
-Open http://localhost:3001/taskpane.html. Outside Excel the app switches to demo mode with sample *Customers* and *Tasks* tables.
+Open http://localhost:3001/taskpane.html. Make the window wider than 720px to see the side-by-side layout the sheet version uses. Outside Excel the app switches to demo mode with sample *Customers* and *Tasks* tables.
 
 ## Notes
 
