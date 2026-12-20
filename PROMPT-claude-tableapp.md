@@ -1,11 +1,13 @@
-# Build TableApp in Codex: video prompt
+# Build TableApp with Claude Code: video prompt
 
 **Before you record:**
-- Use Codex on your own computer (the Codex app or `codex` in a terminal), not Codex
-  cloud, because it needs your Excel and your GitHub sign-in.
+- Use Claude Code on your own computer (the Code tab in the Claude desktop app, or
+  `claude` in a terminal), not a cloud session, because it needs your Excel and your
+  GitHub sign-in.
 - Start in an empty folder. Have Node.js, git and the GitHub CLI installed, and run
   `gh auth login` once before filming.
-- Codex works in a sandbox: when it asks to use the network (npm, GitHub), approve it.
+- Claude Code asks before running commands. Approve them as they come up, or switch to
+  auto mode first so the build runs without stopping.
 
 Paste everything below the line.
 
