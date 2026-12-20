@@ -23,7 +23,7 @@ export async function createAdapter() {
   if (window.Office) {
     const info = await Promise.race([
       Office.onReady(),
-      new Promise((resolve) => setTimeout(() => resolve({}), 3000)),
+      new Promise((resolve) => setTimeout(() => resolve({}), 15000)),   // only if Office never loads
     ]);
     if (info.host === Office.HostType.Excel) return new ExcelAdapter();
   }
