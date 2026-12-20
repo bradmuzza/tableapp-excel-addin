@@ -21,6 +21,38 @@ const state = {
   unsubscribe: null,
 };
 
+// ---------------------------------------------------------------------------
+// Colour: avatars and tags get a hue from their text, so the same value is always the same colour.
+
+const HUES = [248, 210, 172, 145, 32, 350, 282, 12];   // curated: indigo, sky, teal, green, amber, rose, violet, coral
+const TONES = [                                       // well-known status words get meaningful colours
+  [/^(active|done|complete|completed|won|paid|yes|approved|closed won)$/i, 145],
+  [/^(lead|new|open|todo|to do|planned|prospect)$/i, 210],
+  [/^(in progress|progress|review|pending|on hold|waiting|draft)$/i, 32],
+  [/^(churned|lost|cancelled|canceled|overdue|blocked|rejected|no|closed lost)$/i, 350],
+  [/^(high|urgent|critical)$/i, 12],
+  [/^(medium|normal)$/i, 32],
+  [/^(low)$/i, 172],
+];
+
+function hueFor(text) {
+  const s = String(text).trim();
+  const tone = TONES.find(([re]) => re.test(s));
+  if (tone) return tone[1];
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return HUES[h % HUES.length];
+}
+
+function initials(text) {
+  const words = String(text).trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return '?';
+  return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase();
+}
+
+const avatar = (text, cls = 'avatar') =>
+  el('div', { className: cls, textContent: initials(text), style: `--h:${hueFor(text)}` });
+
 // Wide enough for list and form side by side (the sheet version, or a widened pane).
 const wide = matchMedia('(min-width: 720px)');
 const sheetView = new URLSearchParams(location.search).get('view') === 'sheet';
@@ -150,12 +182,15 @@ function renderList() {
       .map((f) => [f, toDisplay(f, r.values[f.col])])
       .filter(([, v]) => v !== '')
       .map(([f, v]) => f.type === 'choice'
-        ? el('span', { className: 'pill', textContent: v })
+        ? el('span', { className: 'pill', textContent: v, style: `--h:${hueFor(v)}` })
         : el('span', {}, el('b', { textContent: f.label + ': ' }), v));
     const selected = state.editing !== null && state.editing !== 'new' && state.editing.index === r.index;
+    const name = toDisplay(title, r.values[title.col]) || '(untitled)';
     const li = el('li', { className: 'record' + (selected ? ' selected' : ''), tabIndex: 0 },
-      el('div', { className: 'title', textContent: toDisplay(title, r.values[title.col]) || '(untitled)' }),
-      el('div', { className: 'meta' }, ...meta));
+      avatar(name),
+      el('div', { className: 'body' },
+        el('div', { className: 'title', textContent: name }),
+        el('div', { className: 'meta' }, ...meta)));
     li.onclick = () => openForm(r);
     li.onkeydown = (e) => { if (e.key === 'Enter') openForm(r); };
     return li;
@@ -199,6 +234,11 @@ function openForm(record) {
   state.editing = record;
   const isNew = record === 'new';
   $('form-title').textContent = isNew ? `New ${singular(state.table)}` : `Edit ${singular(state.table)}`;
+  const heroName = isNew ? '' : toDisplay(titleField(), record.values[titleField().col]);
+  $('record-hero').replaceChildren(
+    isNew ? el('div', { className: 'avatar big new', textContent: '+' }) : avatar(heroName || '?', 'avatar big'),
+    el('div', { className: 'hero-name', textContent: isNew ? `New ${singular(state.table)}` : heroName || '(untitled)' }),
+    el('div', { className: 'hero-sub', textContent: isNew ? `Adds a row to ${state.table}` : `${state.table} · row ${record.index + 1}` }));
   $('delete').hidden = isNew;
   $('locate').hidden = isNew || state.adapter.kind !== 'excel';
   $('fields').replaceChildren(...state.fields.map((f) =>
