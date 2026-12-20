@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>To-Do</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="todo.css" />
+  <script type="module" src="todo.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-row">
+      <div class="heading">
+        <h1>To-Do</h1>
+        <div id="date-line" class="sub"></div>
+      </div>
+      <div id="ring" class="ring" title="Today's progress">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="track" cx="24" cy="24" r="20" /><circle id="ring-arc" class="arc" cx="24" cy="24" r="20" /></svg>
+        <span id="ring-text"></span>
+      </div>
+    </div>
+    <form id="quick-add" class="frost" autocomplete="off">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+      <input id="quick-input" placeholder="Add a task for today" aria-label="New task" />
+    </form>
+  </header>
+
+  <!-- First run: create the Tasks table -->
+  <main id="setup-view" class="empty-state" hidden>
+    <div class="empty-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" /><path d="M17 24.5l5 5 9-10" /></svg></div>
+    <h2>Your To-Do List</h2>
+    <p>Tasks are kept in a Tasks table in this workbook. Edit them here or straight in the sheet.</p>
+    <button id="setup" class="pill-btn">Set Up My To-Do List</button>
+  </main>
+
+  <!-- Task list -->
+  <div id="list-view" class="wrap" hidden>
+    <nav id="filters" class="chips" aria-label="Filter"></nav>
+    <div class="toolbar">
+      <label class="list-pick"><select id="list-filter" aria-label="List"></select></label>
+      <label class="mini-search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.6 12.6L17 17" /></svg>
+        <input id="search" type="search" placeholder="Search" />
+      </label>
+    </div>
+    <main>
+      <ul id="tasks" class="group"></ul>
+      <button id="clear-done" class="clear-done" hidden>Clear Completed</button>
+    </main>
+  </div>
+
+  <!-- Edit / new task -->
+  <main id="edit-view" class="wrap" hidden>
+    <div class="form-nav">
+      <button id="back" class="back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg>Tasks</button>
+      <h2 id="edit-title"></h2>
+      <button type="submit" form="task-form" class="save-btn">Save</button>
+    </div>
+    <form id="task-form" novalidate>
+      <div class="group">
+        <div class="field stack"><input id="f-task" class="task-input" placeholder="What needs doing?" required aria-label="Task" /></div>
+        <div class="field stack"><textarea id="f-notes" placeholder="Notes" aria-label="Notes"></textarea></div>
+      </div>
+      <div class="group spaced">
+        <div class="field"><label for="f-due">Due</label><input type="date" id="f-due" /></div>
+        <div class="field"><span class="label">Priority</span>
+          <div id="f-priority" class="seg-pri" role="radiogroup" aria-label="Priority">
+            <button type="button" data-p="High">High</button><button type="button" data-p="Medium">Medium</button><button type="button" data-p="Low">Low</button>
+          </div>
+        </div>
+        <div class="field"><label for="f-list">List</label><select id="f-list"></select></div>
+        <div class="field" id="new-list-row" hidden><label for="f-newlist">New list</label><input id="f-newlist" placeholder="List name" /></div>
+        <div class="field"><label for="f-done">Completed</label><input type="checkbox" id="f-done" class="switch" /></div>
+      </div>
+      <div class="group actions">
+        <button type="button" id="locate" class="row-btn">Show in Sheet</button>
+        <button type="button" id="delete" class="row-btn destructive">Delete Task</button>
+      </div>
+    </form>
+  </main>
+
+  <footer id="mode" class="caption"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

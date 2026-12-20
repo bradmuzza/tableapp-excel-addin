@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>59c095fd-4da0-4f57-8933-9b4021dcab66</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Excel App Examples</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="To-Do" />
+  <Description DefaultValue="A to-do list app inside Excel. Tasks are stored in a Tasks table in your workbook." />
+  <IconUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/index.html" />
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.7" />
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/index.html" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title" />
+            <Description resid="GetStarted.Description" />
+            <LearnMoreUrl resid="Taskpane.Url" />
+          </GetStarted>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Todo.Group">
+                <Label resid="Group.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16" />
+                  <bt:Image size="32" resid="Icon.32" />
+                  <bt:Image size="80" resid="Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="Todo.Open">
+                  <Label resid="Button.Label" />
+                  <Supertip>
+                    <Title resid="Button.Label" />
+                    <Description resid="Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16" />
+                    <bt:Image size="32" resid="Icon.32" />
+                    <bt:Image size="80" resid="Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TodoPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+            <CustomTab id="Todo.Tab">
+              <Group id="Todo.TabGroup">
+                <Label resid="TabGroup.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16" />
+                  <bt:Image size="32" resid="Icon.32" />
+                  <bt:Image size="80" resid="Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="Todo.OpenFromTab">
+                  <Label resid="Button.Label" />
+                  <Supertip>
+                    <Title resid="Button.Label" />
+                    <Description resid="Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16" />
+                    <bt:Image size="32" resid="Icon.32" />
+                    <bt:Image size="80" resid="Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TodoPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label" />
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/assets/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/assets/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/index.html" />
+        <bt:Url id="Commands.Url" DefaultValue="https://bradmuzza.github.io/tableapp-excel-addin/todo/commands.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="To-Do" />
+        <bt:String id="Tab.Label" DefaultValue="To-Do" />
+        <bt:String id="TabGroup.Label" DefaultValue="App" />
+        <bt:String id="Button.Label" DefaultValue="Open To-Do" />
+        <bt:String id="GetStarted.Title" DefaultValue="To-Do is ready" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Tooltip" DefaultValue="Open your to-do list. Tasks are saved in the Tasks sheet." />
+        <bt:String id="GetStarted.Description" DefaultValue="Click the To-Do tab, then Open To-Do." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

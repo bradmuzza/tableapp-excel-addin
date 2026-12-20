@@ -1,4 +1,26 @@
-# TableApp: an Excel add-in that turns a table into a CRUD app
+# Turn Excel into an app with Claude
+
+Three example Excel add-ins, all built the same way: your data stays in Excel Tables, and a
+web page (hosted free on GitHub Pages) gives you an app on top of it.
+
+| App | What it shows | Folder |
+|---|---|---|
+| **TableApp** | Point it at *any* table and it builds the app for you | `src/` |
+| **To-Do** | A purpose-built reminders app on a `Tasks` table | `todo/` |
+| **CRM** | Contacts, a deal pipeline and follow-ups on `Contacts` and `Deals` tables | `crm/` |
+
+To-Do and CRM share `shared/store.js` (reads and writes table rows as plain objects, and can
+create its own tables in a blank workbook), `shared/ui.js` and `shared/base.css`. Each app
+only adds its own screens and colours. Both have a **Set Up** button, so they work from a
+blank workbook.
+
+`npm run sideload:mac` installs all three in Excel for Mac (then quit and reopen Excel).
+`npm run preview` serves everything at http://localhost:3001 for browser testing
+(`/src/taskpane.html`, `/todo/`, `/crm/`), in demo mode.
+
+---
+
+## TableApp
 
 Pick any Excel table and you get an app for it, in one of two places:
 

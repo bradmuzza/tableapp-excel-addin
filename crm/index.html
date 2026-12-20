@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CRM</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="crm.css" />
+  <script type="module" src="crm.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-row">
+      <h1>CRM</h1>
+      <button id="refresh" class="circle" title="Reload from the sheet" aria-label="Reload">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2" /></svg>
+      </button>
+      <button id="new" class="circle filled" title="New" aria-label="New">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+      </button>
+    </div>
+    <div id="stats" class="stats">
+      <div class="tile"><span id="stat-pipeline" class="v"></span><span class="k">Open pipeline</span></div>
+      <div class="tile"><span id="stat-won" class="v"></span><span class="k">Won this month</span></div>
+      <div class="tile"><span id="stat-follow" class="v"></span><span class="k">Follow-ups due</span></div>
+    </div>
+    <div id="tabs" class="segmented" role="tablist">
+      <button role="tab" data-tab="contacts" aria-selected="true">Contacts</button>
+      <button role="tab" data-tab="pipeline">Pipeline</button>
+      <button role="tab" data-tab="followups">Follow-ups <span id="follow-badge" class="badge" hidden></span></button>
+    </div>
+  </header>
+
+  <!-- First run -->
+  <main id="setup-view" class="empty-state" hidden>
+    <div class="empty-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="17" r="7" /><path d="M6 38c1.5-7 6.5-11 13-11s11.5 4 13 11M31 12.5a6.5 6.5 0 0 1 0 12.5M35 27.5c4 1.5 6.5 5 7 10.5" /></svg></div>
+    <h2>Your Customer Hub</h2>
+    <p>Contacts and deals are kept in two tables in this workbook. Edit them here or straight in the sheets.</p>
+    <button id="setup" class="pill-btn">Set Up My CRM</button>
+  </main>
+
+  <div id="app" class="panes" hidden>
+    <!-- Left / main pane: the current tab -->
+    <section id="main-pane" class="pane">
+      <div id="contacts-view">
+        <div id="status-chips" class="chips"></div>
+        <label class="mini-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.6 12.6L17 17" /></svg>
+          <input id="search" type="search" placeholder="Search contacts" />
+        </label>
+        <ul id="contacts" class="group"></ul>
+      </div>
+      <div id="pipeline-view" hidden>
+        <p class="caption hint-line">Drag a deal to another stage, or use the arrows.</p>
+        <div id="board" class="board"></div>
+      </div>
+      <div id="followups-view" hidden>
+        <div id="followups"></div>
+      </div>
+    </section>
+
+    <!-- Right / detail pane: contact or deal -->
+    <section id="detail-pane" class="pane">
+      <div id="placeholder" class="empty-state">
+        <div class="empty-icon small"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="7" /><path d="M11 38c1.5-7 6.5-11 13-11s11.5 4 13 11" /></svg></div>
+        <h2>No Contact Selected</h2>
+        <p>Choose a contact to see their details and deals.</p>
+      </div>
+
+      <div id="contact-detail" hidden>
+        <div class="form-nav">
+          <button class="back" data-close><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg><span class="back-label">Back</span></button>
+          <h2 id="contact-title"></h2>
+          <button type="submit" form="contact-form" class="save-btn">Save</button>
+        </div>
+        <div id="contact-hero" class="hero"></div>
+        <div id="quick-actions" class="quick-actions">
+          <a id="qa-email" class="qa"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" /><path d="M3 6l7 5 7-5" /></svg>Email</a>
+          <a id="qa-call" class="qa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 3h-2A1.5 1.5 0 0 0 3 4.6C3.3 11 9 16.7 15.4 17a1.5 1.5 0 0 0 1.6-1.5v-2l-3.5-1.5-1.7 1.7A9 9 0 0 1 6.3 8.2L8 6.5z" /></svg>Call</a>
+          <button id="qa-log" class="qa" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M6.8 10.3l2.2 2.2 4.2-4.6" /></svg>Log Contact</button>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="group">
+            <div class="field"><label>Name</label><input data-col="Name" required /></div>
+            <div class="field"><label>Company</label><input data-col="Company" /></div>
+            <div class="field"><label>Email</label><input data-col="Email" type="email" /></div>
+            <div class="field"><label>Phone</label><input data-col="Phone" type="tel" /></div>
+            <div class="field"><label>Status</label><select data-col="Status"><option>Lead</option><option>Prospect</option><option>Customer</option><option>Lost</option></select></div>
+          </div>
+          <div class="group spaced">
+            <div class="field"><label>Last contacted</label><input data-col="Last Contacted" type="date" /></div>
+            <div class="field"><label>Next follow-up</label><input data-col="Next Follow-up" type="date" /></div>
+            <div class="field stack"><textarea data-col="Notes" placeholder="Notes" aria-label="Notes"></textarea></div>
+          </div>
+        </form>
+        <div id="contact-deals-wrap">
+          <h3 class="section-title">Deals</h3>
+          <ul id="contact-deals" class="group"></ul>
+        </div>
+        <div class="group actions">
+          <button type="button" class="row-btn" data-locate>Show in Sheet</button>
+          <button type="button" id="delete-contact" class="row-btn destructive">Delete Contact</button>
+        </div>
+      </div>
+
+      <div id="deal-detail" hidden>
+        <div class="form-nav">
+          <button class="back" data-close><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 3L3 10l6.5 7" /></svg><span class="back-label">Back</span></button>
+          <h2 id="deal-title"></h2>
+          <button type="submit" form="deal-form" class="save-btn">Save</button>
+        </div>
+        <div id="deal-hero" class="hero deal-hero"></div>
+        <form id="deal-form" novalidate>
+          <div class="group">
+            <div class="field"><label>Deal</label><input data-col="Deal" required /></div>
+            <div class="field"><label>Contact</label><select data-col="Contact" id="deal-contact"></select></div>
+            <div class="field"><label>Value ($)</label><input data-col="Value" type="number" min="0" step="any" /></div>
+            <div class="field"><label>Stage</label><select data-col="Stage" id="deal-stage"></select></div>
+            <div class="field"><label>Close date</label><input data-col="Close Date" type="date" /></div>
+          </div>
+        </form>
+        <div class="group actions">
+          <button type="button" class="row-btn" data-locate>Show in Sheet</button>
+          <button type="button" id="delete-deal" class="row-btn destructive">Delete Deal</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="mode" class="caption"></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
